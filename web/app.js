@@ -153,7 +153,7 @@ function behaviorDetail(b,mappings,run) {
       (assessment?' '+badge(status(assessment.review_status),assessment.review_status==='draft'?'warn':''):'')+'</p>'+
       (assessment?'<details><summary>View conditions and rationale</summary>'+conditions('Supporting conditions',assessment.supporting_conditions)+
       conditions('Missing conditions',assessment.missing_conditions)+conditions('Unknown conditions',assessment.unknown_conditions)+'<p>'+e(assessment.explanation)+'</p></details>':'')+
-      '<details><summary>Rule source</summary>'+kv([['Rule ID',c.rule_id],['File',c.rule_path],['SHA-256',c.rule_sha256],['Version',run.candidates.ruleset_commit]])+'</details>';
+      '<details><summary>Rule source and retrieval ranking</summary>'+kv([['Rule ID',c.rule_id],['File',c.rule_path],['SHA-256',c.rule_sha256],['Version',run.candidates.ruleset_commit],['Retrieval rank',c.rank??'—'],['Retrieval score',c.retrieval_score??'—'],['Retrieval reason',c.retrieval_reason??'—']])+'</details>';
     }).join('')||'<p class="muted">No candidate rules</p>')+'</section>'+
     '<section><h3>'+icon('data')+'Log Samples</h3>'+
     (tests.map(x=>'<p>'+badge(status(x.status),x.status==='hit'?'good':'')+' '+e(x.dataset_id)+'</p>'+

@@ -1,10 +1,11 @@
 window.demoData = {
   "fixture_only": true,
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-12-14",
   "notes": [
     "This is a frontend development fixture, not an HTTP API or human-confirmed gold dataset.",
-    "Render counts from selected run handoff; screenshot counts are illustrative.",
-    "Report/model judgments remain draft. Public log samples are not production logs."
+    "The AA25 run includes optimized Sigma retrieval ranking and platform exclusions.",
+    "Only the reviewed candidate retains coverage and sample-test records.",
+    "Public log samples are not production logs."
   ],
   "reports": [
     {
@@ -1195,10 +1196,10 @@ window.demoData = {
           "AA25-266A-G004"
         ],
         "coverage_ids": [
-          "AA25-266A-M001-R001-coverage"
+          "AA25-266A-M001-79ce34ca-coverage"
         ],
         "rule_test_candidate_ids": [
-          "AA25-266A-M001-R001"
+          "AA25-266A-M001-79ce34ca"
         ],
         "workflow_status": "partial_with_review",
         "controller": "model",
@@ -1222,7 +1223,7 @@ window.demoData = {
           "seconds": 600,
           "behaviors": 1,
           "search_rounds": 1,
-          "candidates_per_mapping": 1,
+          "candidates_per_mapping": 10,
           "sigma_steps": 4,
           "generation_attempts": 2
         },
@@ -1230,7 +1231,127 @@ window.demoData = {
         "model_calls_used": 9,
         "items": [
           {
-            "candidate_id": "AA25-266A-M001-R001",
+            "candidate_id": "AA25-266A-M001-502b42de",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "502b42de-4306-40b4-9596-6f590c81f073",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 1,
+            "retrieval_score": 89.078,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; supported Sigma selector evidence; score 89.078"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-bed2a484",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "bed2a484-9348-4143-8a8a-b801c979301c",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 2,
+            "retrieval_score": 84.278,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; supported Sigma selector evidence; score 84.278"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-4ebc877f",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 3,
+            "retrieval_score": 74.278,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; score 74.278"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-8de1cbe8",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "8de1cbe8-d6f5-496d-8237-5f44a721c7a0",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 4,
+            "retrieval_score": 38.185,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; parent-process filter cannot be resolved from the report; supported Sigma selector evidence; score 38.185"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-e9142d84",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "e9142d84-fbe0-401d-ac50-3e519fb00c89",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 5,
+            "retrieval_score": 28.185,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; the sole selection does not match the reported command detail; score 28.185"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-d9367cbb",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "d9367cbb-c2e0-47ce-bdc0-128cb6da898d",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 6,
+            "retrieval_score": 24.767,
+            "retrieval_reason": "exact ATT&CK technique tag; compatible category: process_creation; rule status: test; score 24.767"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-bd8b828d",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "bd8b828d-0dca-48e1-8a63-8a58ecf2644f",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 7,
+            "retrieval_score": 21.026,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 21.026"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-97a80ec7",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "97a80ec7-0e2f-4d05-9ef4-65760e634f6b",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 8,
+            "retrieval_score": 21.026,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 21.026"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-79ce34ca",
             "behavior_id": "AA25-266A-G001",
             "technique_id": "T1033",
             "rule_id": "79ce34ca-af29-4d0e-b832-fc1b377020db",
@@ -1244,7 +1365,25 @@ window.demoData = {
               "missing_fields": [],
               "executable": true,
               "reason": "Conservative union-of-rule-fields check; missing fields may be alternative-branch fields, not all mandatory."
-            }
+            },
+            "retrieval_rank": 9,
+            "retrieval_score": 20.987,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 20.987"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-c248c896",
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "c248c896-e412-4279-8c15-1c558067b6fa",
+            "procedure_decision": null,
+            "procedure_review_status": null,
+            "dataset_id": "OTRF-LSASS_campaign_06",
+            "sample_test_status": null,
+            "matched_event_uids": [],
+            "telemetry": null,
+            "retrieval_rank": 10,
+            "retrieval_score": 8.185,
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 8.185"
           }
         ],
         "limitations": [
@@ -1253,7 +1392,65 @@ window.demoData = {
           "Time budget is checked between calls, not a hard interruption of an in-flight model/tool call.",
           "Unselected and pending behaviors are explicitly unprocessed; no whole-report completeness claim.",
           "Generated rules remain separate draft results; novelty and production effectiveness are unverified."
-        ]
+        ],
+        "retrieval_platform_exclusions": {
+          "AA25-266A-G001": [
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "56fda488-113e-4ce9-8076-afc2457922c3",
+              "rule_path": "data/sigma/rules/application/rpc_firewall/rpc_firewall_dcsync_attack.yml",
+              "reason": "logsource product 'rpc_firewall' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "6d580420-ff3f-4e0e-b6b0-41b90c787e28",
+              "rule_path": "data/sigma/rules/application/rpc_firewall/rpc_firewall_sharphound_recon_sessions.yml",
+              "reason": "logsource product 'rpc_firewall' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "9a0d8ca0-2385-4020-b6c6-cb6153ca56f3",
+              "rule_path": "data/sigma/rules/linux/auditd/execve/lnx_auditd_user_discovery.yml",
+              "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "33e814e0-1f00-4e43-9c34-31fb7ae2b174",
+              "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_network_discovery.yml",
+              "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "f41dada5-3f56-4232-8503-3fb7f9cf2d60",
+              "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_storage_discovery.yml",
+              "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "e80273e1-9faf-40bc-bd85-dbaff104c4e9",
+              "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_system_discovery.yml",
+              "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "5f1573a7-363b-4114-9208-ad7a61de46eb",
+              "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_vm_discovery.yml",
+              "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "d54c2f06-aca9-4e2b-81c9-5317858f4b79",
+              "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_vsan_discovery.yml",
+              "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+            },
+            {
+              "behavior_id": "AA25-266A-G001",
+              "rule_id": "9705a6a1-6db6-4a16-a987-15b7151e299b",
+              "rule_path": "data/sigma/rules/network/cisco/aaa/cisco_cli_discovery.yml",
+              "reason": "logsource product 'cisco' is incompatible with inferred platforms ['windows']"
+            }
+          ]
+        }
       },
       "trace": [
         {
@@ -1293,26 +1490,223 @@ window.demoData = {
           "observation": {
             "round": 1,
             "candidate_ids": [
-              "AA25-266A-M001-R001"
+              "AA25-266A-M001-502b42de",
+              "AA25-266A-M001-bed2a484",
+              "AA25-266A-M001-4ebc877f",
+              "AA25-266A-M001-8de1cbe8",
+              "AA25-266A-M001-e9142d84",
+              "AA25-266A-M001-d9367cbb",
+              "AA25-266A-M001-bd8b828d",
+              "AA25-266A-M001-97a80ec7",
+              "AA25-266A-M001-79ce34ca",
+              "AA25-266A-M001-c248c896"
             ],
-            "note": "Tag/text retrieval is not coverage."
+            "ranked_candidates": [
+              {
+                "candidate_id": "AA25-266A-M001-502b42de",
+                "rule_id": "502b42de-4306-40b4-9596-6f590c81f073",
+                "rank": 1,
+                "retrieval_score": 89.078,
+                "title": "Local Accounts Discovery",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; supported Sigma selector evidence; score 89.078"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-bed2a484",
+                "rule_id": "bed2a484-9348-4143-8a8a-b801c979301c",
+                "rank": 2,
+                "retrieval_score": 84.278,
+                "title": "Webshell Detection With Command Line Keywords",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; supported Sigma selector evidence; score 84.278"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-4ebc877f",
+                "rule_id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+                "rank": 3,
+                "retrieval_score": 74.278,
+                "title": "Webshell Hacking Activity Patterns",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; score 74.278"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-8de1cbe8",
+                "rule_id": "8de1cbe8-d6f5-496d-8237-5f44a721c7a0",
+                "rank": 4,
+                "retrieval_score": 38.185,
+                "title": "Whoami.EXE Execution Anomaly",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; parent-process filter cannot be resolved from the report; supported Sigma selector evidence; score 38.185"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-e9142d84",
+                "rule_id": "e9142d84-fbe0-401d-ac50-3e519fb00c89",
+                "rank": 5,
+                "retrieval_score": 28.185,
+                "title": "WhoAmI as Parameter",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; the sole selection does not match the reported command detail; score 28.185"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-d9367cbb",
+                "rule_id": "d9367cbb-c2e0-47ce-bdc0-128cb6da898d",
+                "rank": 6,
+                "retrieval_score": 24.767,
+                "title": "HackTool - SharpLdapWhoami Execution",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; compatible category: process_creation; rule status: test; score 24.767"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-bd8b828d",
+                "rule_id": "bd8b828d-0dca-48e1-8a63-8a58ecf2644f",
+                "rank": 7,
+                "retrieval_score": 21.026,
+                "title": "Group Membership Reconnaissance Via Whoami.EXE",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 21.026"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-97a80ec7",
+                "rule_id": "97a80ec7-0e2f-4d05-9ef4-65760e634f6b",
+                "rank": 8,
+                "retrieval_score": 21.026,
+                "title": "Security Privileges Enumeration Via Whoami.EXE",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 21.026"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-79ce34ca",
+                "rule_id": "79ce34ca-af29-4d0e-b832-fc1b377020db",
+                "rank": 9,
+                "retrieval_score": 20.987,
+                "title": "Whoami.EXE Execution From Privileged Process",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 20.987"
+              },
+              {
+                "candidate_id": "AA25-266A-M001-c248c896",
+                "rule_id": "c248c896-e412-4279-8c15-1c558067b6fa",
+                "rank": 10,
+                "retrieval_score": 8.185,
+                "title": "Enumerate All Information With Whoami.EXE",
+                "logsource": {
+                  "product": "windows",
+                  "category": "process_creation",
+                  "service": null
+                },
+                "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 8.185"
+              }
+            ],
+            "platform_exclusions": [
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "56fda488-113e-4ce9-8076-afc2457922c3",
+                "rule_path": "data/sigma/rules/application/rpc_firewall/rpc_firewall_dcsync_attack.yml",
+                "reason": "logsource product 'rpc_firewall' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "6d580420-ff3f-4e0e-b6b0-41b90c787e28",
+                "rule_path": "data/sigma/rules/application/rpc_firewall/rpc_firewall_sharphound_recon_sessions.yml",
+                "reason": "logsource product 'rpc_firewall' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "9a0d8ca0-2385-4020-b6c6-cb6153ca56f3",
+                "rule_path": "data/sigma/rules/linux/auditd/execve/lnx_auditd_user_discovery.yml",
+                "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "33e814e0-1f00-4e43-9c34-31fb7ae2b174",
+                "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_network_discovery.yml",
+                "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "f41dada5-3f56-4232-8503-3fb7f9cf2d60",
+                "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_storage_discovery.yml",
+                "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "e80273e1-9faf-40bc-bd85-dbaff104c4e9",
+                "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_system_discovery.yml",
+                "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "5f1573a7-363b-4114-9208-ad7a61de46eb",
+                "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_vm_discovery.yml",
+                "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "d54c2f06-aca9-4e2b-81c9-5317858f4b79",
+                "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_vsan_discovery.yml",
+                "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+              },
+              {
+                "behavior_id": "AA25-266A-G001",
+                "rule_id": "9705a6a1-6db6-4a16-a987-15b7151e299b",
+                "rule_path": "data/sigma/rules/network/cisco/aaa/cisco_cli_discovery.yml",
+                "reason": "logsource product 'cisco' is incompatible with inferred platforms ['windows']"
+              }
+            ],
+            "note": "Optimized tag/text retrieval; ranking is not coverage."
           }
         },
         {
           "step": 3,
           "decision": {
-            "action_id": "AA25-266A-M001-R001:telemetry",
+            "action_id": "AA25-266A-M001-79ce34ca:telemetry",
             "reason": "The case progress shows a search has been completed with a quote of 'whoami', indicating an active investigation into the 'Whoami.EXE Execution From Privileged Process' candidate. The candidate summary specifies required fields including 'Image', 'OriginalFileName', and 'User', which are critical for understanding the privileged process execution. Since the telemetry tool is available and the case is not yet done, checking telemetry provides immediate context on the process execution without further assumptions. This action aligns with the need to gather evidence for the candidate before proceeding to assess it."
           },
           "decision_source": "model",
           "available_action_ids": [
-            "AA25-266A-M001-R001:assess",
-            "AA25-266A-M001-R001:telemetry"
+            "AA25-266A-M001-79ce34ca:assess",
+            "AA25-266A-M001-79ce34ca:telemetry"
           ],
           "action": {
             "tool": "check_telemetry",
             "behavior_id": "AA25-266A-G001",
-            "candidate_id": "AA25-266A-M001-R001"
+            "candidate_id": "AA25-266A-M001-79ce34ca"
           },
           "observation": {
             "compatible_events": 2,
@@ -1324,22 +1718,22 @@ window.demoData = {
         {
           "step": 4,
           "decision": {
-            "action_id": "AA25-266A-M001-R001:assess",
+            "action_id": "AA25-266A-M001-79ce34ca:assess",
             "reason": "The case progress shows a search has been completed with a quote of 'whoami', indicating a potential threat. The candidate summary specifies a 'Whoami.EXE Execution From Privileged Process' which is a common indicator of privilege escalation or malicious activity. The telemetry indicates the event is compatible with 2 events and has no missing fields, suggesting it's a valid event for assessment. Since the case is not yet done and the available actions include 'assess_candidate', this action is necessary to evaluate the candidate for potential threat reporting."
           },
           "decision_source": "model",
           "available_action_ids": [
-            "AA25-266A-M001-R001:assess",
-            "AA25-266A-M001-R001:test"
+            "AA25-266A-M001-79ce34ca:assess",
+            "AA25-266A-M001-79ce34ca:test"
           ],
           "action": {
             "tool": "assess_candidate",
             "behavior_id": "AA25-266A-G001",
-            "candidate_id": "AA25-266A-M001-R001"
+            "candidate_id": "AA25-266A-M001-79ce34ca"
           },
           "observation": {
-            "coverage_id": "AA25-266A-M001-R001-coverage",
-            "candidate_id": "AA25-266A-M001-R001",
+            "coverage_id": "AA25-266A-M001-79ce34ca-coverage",
+            "candidate_id": "AA25-266A-M001-79ce34ca",
             "behavior_id": "AA25-266A-G001",
             "decision": "matches_procedure",
             "supporting_conditions": [
@@ -1356,20 +1750,20 @@ window.demoData = {
         {
           "step": 5,
           "decision": {
-            "action_id": "AA25-266A-M001-R001:test",
-            "reason": "The candidate rule AA25-266A-M001-R001 (Whoami.EXE Execution From Privileged Process) has been identified as matching the procedure (coverage_decisions: matches_procedure). The telemetry indicates it's a valid rule with compatible events (2) and no missing fields. Since the rule is already confirmed to match the procedure and the case progress shows a search has been done (searches: 1), the next logical step is to test this rule to validate its effectiveness in detecting the reported incident. Testing is necessary to ensure the rule correctly identifies the incident without false positives or negatives."
+            "action_id": "AA25-266A-M001-79ce34ca:test",
+            "reason": "The candidate rule AA25-266A-M001-79ce34ca (Whoami.EXE Execution From Privileged Process) has been identified as matching the procedure (coverage_decisions: matches_procedure). The telemetry indicates it's a valid rule with compatible events (2) and no missing fields. Since the rule is already confirmed to match the procedure and the case progress shows a search has been done (searches: 1), the next logical step is to test this rule to validate its effectiveness in detecting the reported incident. Testing is necessary to ensure the rule correctly identifies the incident without false positives or negatives."
           },
           "decision_source": "model",
           "available_action_ids": [
-            "AA25-266A-M001-R001:test"
+            "AA25-266A-M001-79ce34ca:test"
           ],
           "action": {
             "tool": "test_rule",
             "behavior_id": "AA25-266A-G001",
-            "candidate_id": "AA25-266A-M001-R001"
+            "candidate_id": "AA25-266A-M001-79ce34ca"
           },
           "observation": {
-            "candidate_id": "AA25-266A-M001-R001",
+            "candidate_id": "AA25-266A-M001-79ce34ca",
             "dataset_id": "OTRF-LSASS_campaign_06",
             "status": "miss",
             "matched_event_uids": [],
@@ -1427,7 +1821,412 @@ window.demoData = {
         "ruleset_commit": "05d1031f537e830b76da53bae2400c5814c89165",
         "items": [
           {
-            "candidate_id": "AA25-266A-M001-R001",
+            "candidate_id": "AA25-266A-M001-502b42de",
+            "rank": 1,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "502b42de-4306-40b4-9596-6f590c81f073",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_susp_local_system_owner_account_discovery.yml",
+            "rule_sha256": "ddb20029d804c7a434cc6600659aaac2b646b67cd150470e9b1ef4be47c16e06",
+            "title": "Local Accounts Discovery",
+            "tags": [
+              "attack.discovery",
+              "attack.t1033",
+              "attack.t1087.001"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "OriginalFileName"
+            ],
+            "retrieval_score": 89.078,
+            "retrieval_components": {
+              "title_hits": [],
+              "detection_hits": [
+                "user",
+                "whoami"
+              ],
+              "description_hits": [
+                "user"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection_other_img"
+                ],
+                "unsupported_selectors": [],
+                "adjustment": 10.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; supported Sigma selector evidence; score 89.078"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-bed2a484",
+            "rank": 2,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "bed2a484-9348-4143-8a8a-b801c979301c",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml",
+            "rule_sha256": "6baf7358a3a9d5159fb035e3654ebbc3ed046ab2e04767f663dedfa87c2d1390",
+            "title": "Webshell Detection With Command Line Keywords",
+            "tags": [
+              "attack.persistence",
+              "attack.discovery",
+              "attack.t1505.003",
+              "attack.t1018",
+              "attack.t1033",
+              "attack.t1087"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "OriginalFileName",
+              "ParentImage"
+            ],
+            "retrieval_score": 84.278,
+            "retrieval_components": {
+              "title_hits": [],
+              "detection_hits": [
+                "user",
+                "whoami"
+              ],
+              "description_hits": [],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection_susp_misc_discovery_binaries"
+                ],
+                "unsupported_selectors": [],
+                "adjustment": 10.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; supported Sigma selector evidence; score 84.278"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-4ebc877f",
+            "rank": 3,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_webshell_hacking.yml",
+            "rule_sha256": "7e798383219b76b934c3cd5b78117896600c70eb46e2f00d01f79e3f1059e39c",
+            "title": "Webshell Hacking Activity Patterns",
+            "tags": [
+              "attack.persistence",
+              "attack.discovery",
+              "attack.t1505.003",
+              "attack.t1018",
+              "attack.t1033",
+              "attack.t1087"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "ParentImage"
+            ],
+            "retrieval_score": 74.278,
+            "retrieval_components": {
+              "title_hits": [],
+              "detection_hits": [
+                "user",
+                "whoami"
+              ],
+              "description_hits": [],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [],
+                "unsupported_selectors": [],
+                "adjustment": 0.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; compatible category: process_creation; rule status: test; score 74.278"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-8de1cbe8",
+            "rank": 4,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "8de1cbe8-d6f5-496d-8237-5f44a721c7a0",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_whoami_parent_anomaly.yml",
+            "rule_sha256": "07a23606d2d8234926302a9aa167be225bf48ecd4ed21d1938c30a63a1ffdbeb",
+            "title": "Whoami.EXE Execution Anomaly",
+            "tags": [
+              "attack.discovery",
+              "attack.t1033",
+              "car.2016-03-001"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "Image",
+              "OriginalFileName",
+              "ParentImage"
+            ],
+            "retrieval_score": 38.185,
+            "retrieval_components": {
+              "title_hits": [
+                "whoami"
+              ],
+              "detection_hits": [
+                "whoami"
+              ],
+              "description_hits": [
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection"
+                ],
+                "unsupported_selectors": [],
+                "adjustment": -60.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; parent-process filter cannot be resolved from the report; supported Sigma selector evidence; score 38.185"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-e9142d84",
+            "rank": 5,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "e9142d84-fbe0-401d-ac50-3e519fb00c89",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_susp_whoami_as_param.yml",
+            "rule_sha256": "f1a2ec7ccf346470771611b7e2fd9fc142c4b2082ae3f4e36a4e968ddf5c03ea",
+            "title": "WhoAmI as Parameter",
+            "tags": [
+              "attack.discovery",
+              "attack.t1033",
+              "car.2016-03-001"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine"
+            ],
+            "retrieval_score": 28.185,
+            "retrieval_components": {
+              "title_hits": [
+                "whoami"
+              ],
+              "detection_hits": [
+                "whoami"
+              ],
+              "description_hits": [
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [],
+                "unsupported_selectors": [],
+                "adjustment": -70.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; the sole selection does not match the reported command detail; score 28.185"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-d9367cbb",
+            "rank": 6,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "d9367cbb-c2e0-47ce-bdc0-128cb6da898d",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_hktl_sharpldapwhoami.yml",
+            "rule_sha256": "bf0a9e66f402358eae2a0021cb57557c8154c8fc4d6ccb851813169cc7fbd692",
+            "title": "HackTool - SharpLdapWhoami Execution",
+            "tags": [
+              "attack.discovery",
+              "attack.t1033",
+              "car.2016-03-001"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "OriginalFileName",
+              "Product"
+            ],
+            "retrieval_score": 24.767,
+            "retrieval_components": {
+              "title_hits": [],
+              "detection_hits": [],
+              "description_hits": [
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [],
+                "unsupported_selectors": [],
+                "adjustment": 0.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; compatible category: process_creation; rule status: test; score 24.767"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-bd8b828d",
+            "rank": 7,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "bd8b828d-0dca-48e1-8a63-8a58ecf2644f",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_whoami_groups_discovery.yml",
+            "rule_sha256": "9811f214ced5d77bc91b9ba4656513fd488a4c98e25f058fd43c3b86cb190cc1",
+            "title": "Group Membership Reconnaissance Via Whoami.EXE",
+            "tags": [
+              "attack.discovery",
+              "attack.t1033"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "OriginalFileName"
+            ],
+            "retrieval_score": 21.026,
+            "retrieval_components": {
+              "title_hits": [
+                "whoami"
+              ],
+              "detection_hits": [
+                "whoami"
+              ],
+              "description_hits": [
+                "current",
+                "user",
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection_img"
+                ],
+                "unsupported_selectors": [
+                  "selection_cli"
+                ],
+                "adjustment": -90.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 21.026"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-97a80ec7",
+            "rank": 8,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "97a80ec7-0e2f-4d05-9ef4-65760e634f6b",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_whoami_priv_discovery.yml",
+            "rule_sha256": "551440eda804b85d85b68f2b283058ab8286c3c3b1da06c262ca1437fa2558a7",
+            "title": "Security Privileges Enumeration Via Whoami.EXE",
+            "tags": [
+              "attack.privilege-escalation",
+              "attack.discovery",
+              "attack.t1033"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "OriginalFileName"
+            ],
+            "retrieval_score": 21.026,
+            "retrieval_components": {
+              "title_hits": [
+                "whoami"
+              ],
+              "detection_hits": [
+                "whoami"
+              ],
+              "description_hits": [
+                "current",
+                "user",
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection_img"
+                ],
+                "unsupported_selectors": [
+                  "selection_cli"
+                ],
+                "adjustment": -90.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 21.026"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-79ce34ca",
+            "rank": 9,
             "behavior_id": "AA25-266A-G001",
             "technique_id": "T1033",
             "rule_id": "79ce34ca-af29-4d0e-b832-fc1b377020db",
@@ -1450,9 +2249,146 @@ window.demoData = {
               "OriginalFileName",
               "User"
             ],
-            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; title terms: whoami; lexical score 12"
+            "retrieval_score": 20.987,
+            "retrieval_components": {
+              "title_hits": [
+                "whoami"
+              ],
+              "detection_hits": [
+                "user",
+                "whoami"
+              ],
+              "description_hits": [
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection_img"
+                ],
+                "unsupported_selectors": [
+                  "selection_user"
+                ],
+                "adjustment": -90.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: user, whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 20.987"
+          },
+          {
+            "candidate_id": "AA25-266A-M001-c248c896",
+            "rank": 10,
+            "behavior_id": "AA25-266A-G001",
+            "technique_id": "T1033",
+            "rule_id": "c248c896-e412-4279-8c15-1c558067b6fa",
+            "rule_path": "data/sigma/rules/windows/process_creation/proc_creation_win_whoami_all_execution.yml",
+            "rule_sha256": "fd87990871c3324c5e3eb20b4cd6cede336e23cbe3c1a35307b7894581869f24",
+            "title": "Enumerate All Information With Whoami.EXE",
+            "tags": [
+              "attack.discovery",
+              "attack.t1033",
+              "car.2016-03-001"
+            ],
+            "logsource": {
+              "product": "windows",
+              "category": "process_creation",
+              "service": null
+            },
+            "status": "test",
+            "required_fields": [
+              "CommandLine",
+              "Image",
+              "OriginalFileName"
+            ],
+            "retrieval_score": 8.185,
+            "retrieval_components": {
+              "title_hits": [
+                "whoami"
+              ],
+              "detection_hits": [
+                "whoami"
+              ],
+              "description_hits": [
+                "whoami"
+              ],
+              "quote_hits": [
+                "whoami"
+              ],
+              "category_match": true,
+              "status": "test",
+              "condition_adjustment": {
+                "supported_selectors": [
+                  "selection_main_img"
+                ],
+                "unsupported_selectors": [
+                  "selection_main_cli"
+                ],
+                "adjustment": -90.0
+              }
+            },
+            "retrieval_reason": "exact ATT&CK technique tag; detection terms: whoami; title terms: whoami; compatible category: process_creation; rule status: test; required argument, user, or process condition is not evidenced; supported Sigma selector evidence; score 8.185"
           }
-        ]
+        ],
+        "platform_exclusions": [
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "56fda488-113e-4ce9-8076-afc2457922c3",
+            "rule_path": "data/sigma/rules/application/rpc_firewall/rpc_firewall_dcsync_attack.yml",
+            "reason": "logsource product 'rpc_firewall' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "6d580420-ff3f-4e0e-b6b0-41b90c787e28",
+            "rule_path": "data/sigma/rules/application/rpc_firewall/rpc_firewall_sharphound_recon_sessions.yml",
+            "reason": "logsource product 'rpc_firewall' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "9a0d8ca0-2385-4020-b6c6-cb6153ca56f3",
+            "rule_path": "data/sigma/rules/linux/auditd/execve/lnx_auditd_user_discovery.yml",
+            "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "33e814e0-1f00-4e43-9c34-31fb7ae2b174",
+            "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_network_discovery.yml",
+            "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "f41dada5-3f56-4232-8503-3fb7f9cf2d60",
+            "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_storage_discovery.yml",
+            "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "e80273e1-9faf-40bc-bd85-dbaff104c4e9",
+            "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_system_discovery.yml",
+            "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "5f1573a7-363b-4114-9208-ad7a61de46eb",
+            "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_vm_discovery.yml",
+            "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "d54c2f06-aca9-4e2b-81c9-5317858f4b79",
+            "rule_path": "data/sigma/rules/linux/process_creation/proc_creation_lnx_esxcli_vsan_discovery.yml",
+            "reason": "logsource product 'linux' is incompatible with inferred platforms ['windows']"
+          },
+          {
+            "behavior_id": "AA25-266A-G001",
+            "rule_id": "9705a6a1-6db6-4a16-a987-15b7151e299b",
+            "rule_path": "data/sigma/rules/network/cisco/aaa/cisco_cli_discovery.yml",
+            "reason": "logsource product 'cisco' is incompatible with inferred platforms ['windows']"
+          }
+        ],
+        "retrieval_note": "Candidates use exact technique tags, platform filtering, IDF-weighted field terms, category compatibility, and rule status; coverage requires separate YAML condition review."
       },
       "coverage": {
         "schema_version": "1.0",
@@ -1461,8 +2397,8 @@ window.demoData = {
         "ruleset_commit": "05d1031f537e830b76da53bae2400c5814c89165",
         "items": [
           {
-            "coverage_id": "AA25-266A-M001-R001-coverage",
-            "candidate_id": "AA25-266A-M001-R001",
+            "coverage_id": "AA25-266A-M001-79ce34ca-coverage",
+            "candidate_id": "AA25-266A-M001-79ce34ca",
             "behavior_id": "AA25-266A-G001",
             "decision": "matches_procedure",
             "supporting_conditions": [
@@ -1483,7 +2419,7 @@ window.demoData = {
         "case_id": "AA25-266A",
         "items": [
           {
-            "candidate_id": "AA25-266A-M001-R001",
+            "candidate_id": "AA25-266A-M001-79ce34ca",
             "dataset_id": "OTRF-LSASS_campaign_06",
             "status": "miss",
             "matched_event_uids": [],
@@ -1496,7 +2432,7 @@ window.demoData = {
           }
         ]
       },
-      "display_note": "Controller prose is unverified; display canonical review states and actual tool output."
+      "display_note": "Snapshot refreshed with optimized Sigma retrieval on AA25-266A. Coverage and sample-test records remain tied to the previously reviewed rule."
     }
   ],
   "log_sources": [
