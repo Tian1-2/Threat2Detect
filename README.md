@@ -25,3 +25,5 @@ python tools/analyze_otrf_background.py
 独立的[候选规则生成与验证模块](docs/RULE_GENERATION_RUNBOOK.md)现支持本机模型生成、受限语法检查、指定事件执行和有限反馈修订；生成结果仍为待审候选，不自动部署。
 
 [主控 Case Agent](docs/CASE_AGENT_RUNBOOK.md)通过 `case_agent.py` 管理状态、工具动作、共享模型调用预算与人审队列，可按用户配置调用可选规则生成；原 `pipeline.py` 固定流水线继续可用。
+
+主控的 `search_rules` 已接入优化后的 Sigma 检索：精确 ATT&CK tag 召回、平台和事件类别过滤、IDF 加权、规则状态与 selector 条件降权，并使用稳定的候选 ID。AA25-266A 的四条人工规则回归中，Recall@5 从 0.25 提升到 0.75，MRR 从 0.3385 提升到 0.5875，Top-10 错误平台候选从 7 降到 0。该样本规模很小，不能据此计算 precision 或总体准确率。

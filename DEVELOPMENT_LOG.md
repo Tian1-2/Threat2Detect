@@ -119,6 +119,12 @@
 
 限制：默认只选前三条行为，剩余项明确列出；时间预算不强制打断进行中的调用；检查点暂不支持恢复。真实命令与产物见 `docs/CASE_AGENT_RUNBOOK.md`。模型推理质量仍需独立评估与人工复核；当前没有前后端或外部部署。
 
+### 2026-12-14 / Sigma 检索优化并入最新 main
+
+从最新 `main` 创建独立集成分支，保留英文前端和现有主控结构，只移植 Sigma 检索优化与主控诊断。检索现在包含平台/类别推断、IDF 加权、规则状态、selector 条件降权和稳定候选 ID。`CaseController.search_rules` 将排名、分数与平台排除项写入状态、轨迹和最终 `case_result`。
+
+同一 AA25-266A 输入、同一 Sigma commit 和每映射 Top-10 预算下，Recall@5 为 0.75，Recall@10 为 1.00，MRR 为 0.5875，Top-10 错误平台候选为 0。评估仍只有四条人工规则，不能据此计算 precision 或总体准确率。回退基线为 `backup/main-before-sigma-merge-20261214`。
+
 ```text
 日期 / 模块：
 改动：涉及文件、接口字段、原因

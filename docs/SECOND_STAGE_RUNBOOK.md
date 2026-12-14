@@ -9,7 +9,16 @@ python sigma_retrieval.py data/annotations/aa25_266a_gold_draft.json artifacts/r
 python validate_contract.py artifacts/runs/aa25_266a_rule_candidates_poc.json --handoff data/annotations/aa25_266a_gold_draft.json
 ```
 
-输出 `kind: rule_candidates`。候选来自 SigmaHQ 中带对应 `attack.tXXXX` 标签的规则，排序使用行为文字与 YAML 的词重叠。它是**召回**，不代表规则适用；Linux/Windows 日志源、父进程条件和过滤项须在下一步检查。黄金候选清单 `data/annotations/aa25_266a_rule_candidates.json` 用于核对有没有召回已知规则，不参与检索算法。
+输出 `kind: rule_candidates`。候选先按精确 `attack.tXXXX` 标签召回，再执行平台和事件类别过滤、IDF 加权词项排序、规则状态加权和 selector 条件降权。`candidate_id` 使用 `mapping_id` 与规则 ID 前缀，重新排序不会破坏覆盖分析和执行结果引用。它是**召回**，不代表规则适用；父进程、参数和过滤项仍须在下一步检查。
+
+检索回归与对比：
+
+```powershell
+python sigma_retrieval.py data/annotations/aa25_266a_gold_draft.json artifacts/runs/sigma_retrieval_optimized.json --limit 10
+python tools/evaluate_sigma_retrieval.py data/annotations/aa25_266a_gold_draft.json data/annotations/aa25_266a_rule_candidates.json artifacts/runs/sigma_retrieval_baseline.json artifacts/runs/sigma_retrieval_optimized.json artifacts/runs/sigma_retrieval_comparison.json
+```
+
+AA25-266A 的四条人工规则上，Recall@5 从 0.25 提升到 0.75，MRR 从 0.3385 提升到 0.5875，Top-10 错误平台候选从 7 降到 0。黄金候选只覆盖 4 条规则，不能据此计算 precision 或总体准确率。
 
 ## 2. 条件对照（需要 Ollama）
 

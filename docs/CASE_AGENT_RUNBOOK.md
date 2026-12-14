@@ -41,7 +41,7 @@ python case_agent.py --report data/reports/cisa-aa25-266a-input.txt --case-id AA
 |---|---|
 | `analyze_report` | 无交接包时调用 A 原型，校验原文定位、输入哈希和目录 ID |
 | `read_context` | 读取目标引文及周围上下文，保留事实强度 |
-| `search_rules` | 按技术标签和文本检索；后续轮次扩大候选数量，已分析候选不重复分析 |
+| `search_rules` | 使用优化后的 ATT&CK tag 召回、平台/类别过滤和 IDF 重排；后续轮次扩大候选数量，稳定候选 ID 防止已分析项重复 |
 | `assess_candidate` | 调用现有 Sigma 局部工具 Agent，判断报告做法，保持 draft |
 | `check_telemetry` | 核对日志源、事件类型与字段，缺失时记录未验证 |
 | `test_rule` | 校验候选 YAML 哈希并实际执行，事件引用和结果独立保存 |

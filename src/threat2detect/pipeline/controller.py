@@ -103,6 +103,7 @@ class CaseController:
         self.llm_impl, self.tools = llm or ollama_json, tools or {}
         self.calls, self.steps, self.invalid_decisions = 0, 0, 0
         self.behaviors, self.candidates, self.coverage, self.telemetry, self.tests = {}, {}, {}, {}, {}
+        self.retrieval_diagnostics = {}
         self.generated, self.review_queue, self.trace, self.errors = {}, [], [], []
         self.commit, self.status = None, 'running'
         if events is not None:
@@ -231,6 +232,7 @@ class CaseController:
                 'elapsed_seconds': round(time.monotonic() - self.started, 3),
                 'behaviors': self.behaviors, 'coverage': self.coverage, 'telemetry': self.telemetry,
                 'sample_tests': self.tests, 'generated_rules': self.generated,
+                'retrieval': self.retrieval_diagnostics,
                 'review_queue': self.review_queue, 'errors': self.errors,
                 'unselected_behavior_ids': [b['behavior_id'] for b in self.handoff['behaviors'] if b['behavior_id'] not in self.behaviors] if self.handoff else []}
 
@@ -299,7 +301,26 @@ class CaseController:
                 if row['candidate_id'] not in state['candidate_ids']:
                     state['candidate_ids'].append(row['candidate_id'])
             state['searches'] += 1
-            return {'round': state['searches'], 'candidate_ids': state['candidate_ids'], 'note': 'Tag/text retrieval is not coverage.'}
+            ranked = [{
+                'candidate_id': row['candidate_id'], 'rule_id': row['rule_id'],
+                'rank': row.get('rank'), 'retrieval_score': row.get('retrieval_score'),
+                'title': row['title'], 'logsource': row['logsource'],
+                'retrieval_reason': row.get('retrieval_reason'),
+            } for row in result['items']]
+            self.retrieval_diagnostics[bid] = {
+                'round': state['searches'],
+                'returned': len(result['items']),
+                'ranked_candidates': ranked,
+                'platform_exclusions': result.get('platform_exclusions', []),
+                'warnings': result.get('retrieval_warnings', []),
+            }
+            return {
+                'round': state['searches'],
+                'candidate_ids': state['candidate_ids'],
+                'ranked_candidates': ranked,
+                'platform_exclusions': result.get('platform_exclusions', []),
+                'note': 'Optimized tag/text retrieval; ranking is not coverage.',
+            }
         if name == 'assess_candidate':
             bundle = self.candidate_bundle([cid])
             item = prepare(self.handoff, bundle, self.include_draft)[0]
@@ -445,9 +466,14 @@ class CaseController:
             'pending_behavior_ids': [bid for bid, s in self.behaviors.items() if not s['done']],
             'unselected_behavior_ids': self.snapshot()['unselected_behavior_ids'],
             'generated_rules': self.generated, 'budgets': asdict(self.limits),
+            'retrieval_platform_exclusions': {
+                bid: row.get('platform_exclusions', []) for bid, row in self.retrieval_diagnostics.items()
+            },
             'steps_used': self.steps, 'model_calls_used': self.calls,
             'items': [{'candidate_id': cid, 'behavior_id': c['behavior_id'], 'technique_id': c['technique_id'],
                        'rule_id': c['rule_id'], 'procedure_decision': self.coverage.get(cid, {}).get('decision'),
+                       'retrieval_rank': c.get('rank'), 'retrieval_score': c.get('retrieval_score'),
+                       'retrieval_reason': c.get('retrieval_reason'),
                        'procedure_review_status': self.coverage.get(cid, {}).get('review_status'),
                        'dataset_id': self.events['dataset_id'] if self.events else None,
                        'sample_test_status': self.tests.get(cid, {}).get('status'),
